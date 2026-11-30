@@ -66,3 +66,69 @@
     border-radius: 6px;
     font-size: 13px;
 }
+
+.servers-filters {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+.servers-filters__field {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+    font-size: 12px;
+}
+
+.servers-filters input,
+.servers-filters select {
+    padding: 8px 10px;
+    border: 1px solid var(--Line);
+    border-radius: 6px;
+    background: var(--Modal_Background);
+    color: var(--Text_Strong);
+    font-size: 13px;
+}
+
+.servers-filters input[aria-invalid="true"] {
+    border-color: var(--Stop_Button);
+}
+
+.servers-filters__error {
+    grid-column: 1 / -1;
+    margin-top: -10px;
+    font-size: 12px;
+}
+
+.servers-filters__error:empty {
+    display: none;
+}
+
+.servers-chips {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+}
+
+.servers-chips__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--Cards_Background);
+    color: var(--Text_Strong);
+    font-size: 12px;
+}
+
+.servers-chips__item button {
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+}

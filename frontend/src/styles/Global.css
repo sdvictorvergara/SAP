@@ -123,8 +123,4 @@ img {
     .page > .fab {
         justify-self: end;
     }
-
-    .header__search {
-        max-width: 420px;
-    }
 }

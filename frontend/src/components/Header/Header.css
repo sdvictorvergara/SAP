@@ -21,30 +21,12 @@
 
 .header__theme {
     flex: none;
+    margin-left: auto;
     font-size: 22px;
     color: var(--Text_Icons);
-}
-
-.header__search {
-    flex: 1;
-    min-width: 0;
-    height: 24px;
-    padding: 0 12px;
-    border: none;
-    border-radius: 12px;
-    background: #fff;
-    color: #2a3540;
-    font-size: 12px;
-}
-
-.header__search::placeholder {
-    color: #aab4bd;
 }
 
 .header__account {
     width: 30px;
     height: 30px;
 }
-
-
-
