@@ -38,7 +38,7 @@ interface ApiService {
 }
 
 object ApiClient {
-    private const val BASE_URL = "http://localhost:9090/"
+    private const val BASE_URL = "http://192.168.1.85:9090/"
 
     val service: ApiService = Retrofit.Builder()
         .baseUrl(BASE_URL)

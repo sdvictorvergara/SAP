@@ -1,5 +1,6 @@
 package com.example.mobile.model
 
+// Mismo formato JSON que ServerResponse / ServerRequest del backend
 data class Server(
     val id: String = "",
     val name: String = "",
