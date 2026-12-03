@@ -1,3 +1,18 @@
 <resources>
-    <string name="app_name">mobile</string>
+    <string name="app_name">SAP</string>
+
+    <!-- Login -->
+    <string name="hint_user">Your User</string>
+    <string name="hint_password">Your password</string>
+    <string name="login">Log in</string>
+
+    <!-- Servidores -->
+    <string name="servers">Servidores</string>
+    <string name="logout">Salir</string>
+    <string name="add">Añadir</string>
+    <string name="start">Start</string>
+    <string name="shut_down">Shut Down</string>
+    <string name="delete">Eliminar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="confirm_delete">¿Seguro que quiere eliminar el servidor?</string>
 </resources>
