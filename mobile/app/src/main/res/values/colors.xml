@@ -3,6 +3,7 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+    <!-- Misma paleta que el frontend -->
     <color name="background">#1C2630</color>
     <color name="modal_background">#313D49</color>
     <color name="cards_background">#485567</color>
