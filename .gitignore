@@ -12,6 +12,34 @@ dist
 dist-ssr
 *.local
 
+# Environment variables & secrets (API keys, tokens, credentials)
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.keystore
+*.jks
+google-services.json
+GoogleService-Info.plist
+
+# Mobile build & cache artifacts (keeps mobile/ source tracked)
+mobile/**/node_modules/
+mobile/**/dist/
+mobile/**/build/
+mobile/**/.expo/
+mobile/**/.gradle/
+mobile/**/android/.gradle/
+mobile/**/android/app/build/
+mobile/**/ios/Pods/
+mobile/**/ios/build/
+mobile/**/DerivedData/
+*.ipa
+*.apk
+*.aab
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
