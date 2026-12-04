@@ -22,7 +22,6 @@ CREATE TABLE IF NOT EXISTS server (
     ipv4 VARCHAR(15),
     ipv6 VARCHAR(39),
     mac VARCHAR(17) NOT NULL,
-    id_rol INT,
     status BOOLEAN DEFAULT FALSE NOT NULL,
     os VARCHAR(100),
     cpu VARCHAR(100),
@@ -32,8 +31,15 @@ CREATE TABLE IF NOT EXISTS server (
     system_user VARCHAR(100),
     system_password VARCHAR(255),
     db_user VARCHAR(100),
-    db_password VARCHAR(255),
-    CONSTRAINT fk_server_rol FOREIGN KEY (id_rol) REFERENCES rol(id)
+    db_password VARCHAR(255)
+    );
+
+CREATE TABLE IF NOT EXISTS rol_server (
+    id_rol INT NOT NULL,
+    id_server INT NOT NULL,
+    PRIMARY KEY (id_rol, id_server),
+    CONSTRAINT fk_rs_rol FOREIGN KEY (id_rol) REFERENCES rol(id) ON DELETE CASCADE,
+    CONSTRAINT fk_rs_server FOREIGN KEY (id_server) REFERENCES server(id) ON DELETE CASCADE
     );
 
 CREATE TABLE IF NOT EXISTS service (
