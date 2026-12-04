@@ -2,7 +2,7 @@
 
 Proyecto interdisciplinar individual de 2º CFGS Desarrollo de Aplicaciones Multiplataforma (IES El Rincón, curso 2026-2027). Tema: homelabbing, panel para gestionar servidores.
 
-## 1. Descripción del sistema y sus funcionalidades
+## Sistema y funcionalidades
 
 SAP permite gestionar servidores domésticos: consultar su estado, encenderlos o apagarlos, mantener sus datos técnicos y ver los servicios que alojan. El acceso se controla por roles: un usuario solo ve los servidores asignados a su rol, salvo el rol `ADMIN`, que los ve todos.
 
@@ -16,7 +16,7 @@ El sistema tiene tres partes que comparten API y base de datos:
 
 Funcionalidades:
 
-- Inicio de sesión con usuario o correo. Las contraseñas se guardan con hash PBKDF2-SHA256 con sal.
+- Inicio de sesión con usuario o correo. Las contraseñas se guardan con hash PBKDF2-SHA256.
 - CRUD de servidores: nombre, MAC, IPv4/IPv6, SO, CPU, GPU, RAM, almacenamiento y credenciales.
 - Encendido y apagado de servidores.
 - Filtrado por rol: el creador de un servidor concede acceso a su rol automáticamente.
@@ -106,15 +106,6 @@ El mapeo objeto-relacional se hace con JPA e Hibernate, mediante anotaciones `ja
 | `Server` | `server` | `@ManyToMany` con `@JoinTable(rol_server)` hacia `Rol` (lado propietario). |
 | `ServiceItem` | `service` | `@ManyToOne(optional = false, fetch = LAZY)` hacia `Server`, con `id_server`. |
 
-```java
-// Server.java
-@ManyToMany
-@JoinTable(name = "rol_server",
-        joinColumns = @JoinColumn(name = "id_server"),
-        inverseJoinColumns = @JoinColumn(name = "id_rol"))
-private Set<Rol> roles = new HashSet<>();
-```
-
 ## 5. Tecnologías, requisitos, configuración y ejecución
 
 ### Tecnologías
@@ -136,14 +127,6 @@ MariaDB 10 o superior, JDK 21 y Maven, Node.js 20 o superior, Android Studio y G
 
    ```bash
    mariadb -u root -p < SapDB.sql
-   ```
-
-   ```sql
-   USE sap;
-   INSERT INTO rol (rol_name) VALUES ('ADMIN');
-   INSERT INTO user (name, email, password_hash, id_rol)
-   VALUES ('admin', 'admin@sap.local',
-           'pbkdf2$120000$TtC5Q3uEuz/CMp56rEia+Q==$GdiVgmxRBglXpRcqZHet/bZkuW7Zz60NaONO6Q6NrME=', 1);
    ```
 
 2. Backend. Ajusta la conexión en `backend/src/main/resources/application.properties` (`spring.datasource.url`, `username` y `password`) y ejecuta:
@@ -169,5 +152,5 @@ MariaDB 10 o superior, JDK 21 y Maven, Node.js 20 o superior, Android Studio y G
 
 ## 6. Manuales
 
-- [Manual de instalación (PDF)](docs/manual_instalacion.pdf)
-- [Manual de usuario (PDF)](docs/manual_usuario.pdf)
+- [Manual de instalación (PDF)](docs/manuals/manual_instalacion.pdf)
+- [Manual de usuario (PDF)](docs/manuals/manual_usuario.pdf)
