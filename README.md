@@ -9,7 +9,7 @@ SAP permite gestionar servidores domésticos: consultar su estado, encenderlos o
 El sistema tiene tres partes que comparten API y base de datos:
 
 | Parte | Carpeta | Descripción |
-|---|---|---|
+|---|---|---****|
 | Backend | `backend/` | API REST con Spring Boot y MariaDB. |
 | Frontend web | `frontend/` | Aplicación React: login, servidores, servicios y ayuda. |
 | App Android | `mobile/` | Aplicación Kotlin: login, listado y formulario de servidores. |
@@ -154,5 +154,5 @@ MariaDB 10 o superior, JDK 21 y Maven, Node.js 20 o superior, Android Studio y G
 
 ## Manuales
 
-- [Manual de instalación (PDF)](docs/manuals/Instalation_manual.pdf)
-- [Manual de usuario (PDF)](docs/manuals/manual_usuario.pdf)
+- [Manual de instalación (PDF)](docs/manuals/Instalation_manual_sap.pdf)
+- [Manual de usuario (PDF)](docs/manuals/User_manual_sap.pdf)
