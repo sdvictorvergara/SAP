@@ -23,35 +23,9 @@ Funcionalidades:
 - Consulta de los servicios de cada servidor (nombre, puerto, descripción y estado).
 - Filtro por nombre, IP y estado en la web, y página de ayuda.
 
-## 2. Casos de uso
+## Casos de uso
 
-| Id | Caso de uso | Actor | Descripción |
-|---|---|---|---|
-| CU1 | Iniciar sesión | Usuario | Accede con usuario o correo y contraseña. |
-| CU2 | Listar servidores | Usuario | Ve los servidores de su rol (el administrador, todos). |
-| CU3 | Ver detalle | Usuario | Consulta los datos de un servidor; sin permiso recibe 403. |
-| CU4 | Añadir servidor | Usuario | Formulario con nombre y MAC obligatorios. |
-| CU5 | Editar servidor | Usuario | Modifica los datos de un servidor. |
-| CU6 | Encender o apagar | Usuario | Cambia el estado del servidor. |
-| CU7 | Eliminar servidor | Usuario | Borra el servidor y sus servicios. |
-| CU8 | Consultar servicios | Usuario | Lista los servicios de uno o todos los servidores. |
-| CU9 | Gestionar acceso de roles | Administrador | Concede o revoca el acceso de un rol a un servidor (disponible en la API). |
-
-```mermaid
-flowchart LR
-    U([Usuario]) --- CU1[Iniciar sesión]
-    U --- CU2[Listar servidores]
-    U --- CU3[Ver detalle]
-    U --- CU4[Añadir servidor]
-    U --- CU5[Editar servidor]
-    U --- CU6[Encender o apagar]
-    U --- CU7[Eliminar servidor]
-    U --- CU8[Consultar servicios]
-    A([Administrador]) -. hereda .-> U
-    A --- CU9[Gestionar acceso de roles]
-```
-
-## 3. Modelo de datos
+## Modelo de datos
 
 ### Diagrama E/R
 
@@ -95,7 +69,7 @@ flowchart LR
 | | status | BOOLEAN | NOT NULL, por defecto FALSE. |
 | | id_server | INT | NOT NULL, FK a `server.id`. |
 
-## 4. ORM
+## ORM
 
 El mapeo objeto-relacional se hace con JPA e Hibernate, mediante anotaciones `jakarta.persistence`. Cada tabla se representa con una clase de entidad en `backend/src/main/java/com/sap/backend/model`, y el acceso a datos se realiza desde los repositorios con `EntityManager` y consultas JPQL.
 
@@ -106,7 +80,7 @@ El mapeo objeto-relacional se hace con JPA e Hibernate, mediante anotaciones `ja
 | `Server` | `server` | `@ManyToMany` con `@JoinTable(rol_server)` hacia `Rol` (lado propietario). |
 | `ServiceItem` | `service` | `@ManyToOne(optional = false, fetch = LAZY)` hacia `Server`, con `id_server`. |
 
-## 5. Tecnologías, requisitos, configuración y ejecución
+## Tecnologías, requisitos, configuración y ejecución
 
 ### Tecnologías
 
@@ -150,7 +124,7 @@ MariaDB 10 o superior, JDK 21 y Maven, Node.js 20 o superior, Android Studio y G
 
 4. App Android. Abre `mobile/` con Android Studio, cambia `BASE_URL` en `network/ApiService.kt` por la IP del backend (`http://10.0.2.2:9090/` en el emulador) y ejecuta la app.
 
-## 6. Manuales
+## Manuales
 
 - [Manual de instalación (PDF)](docs/manuals/manual_instalacion.pdf)
 - [Manual de usuario (PDF)](docs/manuals/manual_usuario.pdf)
