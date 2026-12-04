@@ -25,7 +25,7 @@ Funcionalidades:
 
 ## Casos de uso
 
-![Diagrama UC](docs/uc_sap.png)
+![Diagrama UC](docs/diagrams/uc_sap.png)
 
 ### Actores
 
@@ -57,7 +57,7 @@ Funcionalidades:
 
 ### Diagrama E/R
 
-![Diagrama E/R](docs/er_sap.png)
+![Diagrama E/R](docs/diagrams/er_sap.png)
 
 | Relación | Cardinalidad | Significado |
 |---|---|---|
@@ -67,7 +67,7 @@ Funcionalidades:
 
 ### Diagrama UML
 
-![Diagrama UML](docs/uml_sap.png)
+![Diagrama UML](docs/diagrams/uml_sap.png)
 
 ### Descripción de campos
 
