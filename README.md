@@ -25,6 +25,34 @@ Funcionalidades:
 
 ## Casos de uso
 
+![Diagrama UC](docs/uc_sap.png)
+
+### Actores
+
+| Actor | Descripción |
+|-------|-------------|
+| Usuario | Persona con sesión iniciada que consulta y gestiona servidores y servicios. |
+| Administrador | Usuario con rol `ADMIN`. Hereda todo lo del Usuario y además gestiona qué roles acceden a cada servidor. |
+
+### Descripción de los casos de uso
+
+| ID | Caso de uso | Actor | Descripción | Precondición | Resultado / Errores |
+|----|-------------|-------|-------------|--------------|---------------------|
+| CU-01 | Iniciar sesión | Usuario | Accede con usuario o correo y contraseña. | Tener cuenta (la crea el administrador). | Se guarda la sesión en `localStorage` y se accede al panel. Error 401 si las credenciales son incorrectas. |
+| CU-02 | Cerrar sesión | Usuario | Finaliza la sesión desde el icono de la cabecera. | Sesión iniciada. | Se borra la sesión y se redirige a `/login`. |
+| CU-03 | Consultar panel de inicio | Usuario | Ve las tarjetas de servidores, los servicios agrupados y el resumen de estado. | Sesión iniciada. | Datos leídos de la BD (`GET /api/servers`, `GET /api/services`). |
+| CU-04 | Listar servidores | Usuario | Muestra todos los servidores con nombre, IPv4 e IPv6. | Sesión iniciada. | Lista de servidores. Si falla la carga, aviso con botón «Reintentar». |
+| CU-05 | Filtrar servidores | Usuario | Filtra por nombre o IP y por estado (encendido/apagado). Extiende CU-04. | Estar en la lista de servidores. | Lista filtrada. Error de validación si el texto contiene caracteres no permitidos. |
+| CU-06 | Ver detalle de servidor | Usuario | Consulta red, especificaciones y credenciales de un servidor. | El servidor existe. | Ficha del servidor (`GET /api/servers/{id}`). Error 404 si no existe. |
+| CU-07 | Añadir servidor | Usuario | Rellena el formulario y crea un servidor nuevo. | Sesión iniciada. | Servidor creado (`POST`, 201). Error 400 si faltan nombre o MAC; la IPv4 se valida en el formulario. |
+| CU-08 | Editar servidor | Usuario | Modifica los datos de un servidor y guarda o descarta los cambios. | El servidor existe. | Servidor actualizado (`PUT`). Mismas validaciones que CU-07. |
+| CU-09 | Eliminar servidor | Usuario | Elimina un servidor y sus servicios tras confirmar. | El servidor existe. | Servidor y servicios borrados (`DELETE`, 204). |
+| CU-10 | Encender / apagar servidor | Usuario | Cambia el estado del servidor. Apagar pide confirmación. | El servidor existe. | Estado actualizado (`PATCH /status`). Error 400 si el valor no es `online` u `offline`. |
+| CU-11 | Consultar servicios | Usuario | Ve los servicios de cada servidor con su estado y descripción. | Sesión iniciada. | Servicios agrupados por servidor (`GET /api/services`). |
+| CU-12 | Consultar ayuda | Usuario | Lee la guía de uso de la aplicación. | Sesión iniciada. | Página `/help`. |
+| CU-13 | Cambiar tema claro / oscuro | Usuario | Alterna el tema desde la cabecera. | Sesión iniciada. | Tema aplicado y guardado en `localStorage`. |
+| CU-14 | Gestionar acceso de roles | Administrador | Concede o retira a un rol el acceso a un servidor. | Existen el servidor y el rol. | Relación N:M actualizada (`POST` / `DELETE /api/servers/{id}/roles/{rolId}`). Error 409 si ya tenía acceso; 404 si no lo tenía al retirarlo. |
+
 ## Modelo de datos
 
 ### Diagrama E/R
