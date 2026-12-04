@@ -3,6 +3,7 @@ package com.sap.backend.repository;
 import com.sap.backend.model.User;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
@@ -26,5 +27,13 @@ public class UserRepository {
                 .setMaxResults(1)
                 .getResultStream()
                 .findFirst();
+    }
+
+    public Optional<User> findById(Integer id) {
+        return Optional.ofNullable(entitymanager.find(User.class, id));
+    }
+
+    public List<User> findAll() {
+        return entitymanager.createQuery("select u from User u order by u.id", User.class).getResultList();
     }
 }

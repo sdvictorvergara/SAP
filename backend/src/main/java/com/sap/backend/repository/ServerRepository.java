@@ -17,6 +17,13 @@ public class ServerRepository {
         return em.createQuery("select s from Server s order by s.id", Server.class).getResultList();
     }
 
+    public List<Server> findByRolId(Integer rolId) {
+        return em.createQuery(
+                "select s from Server s join s.roles r where r.id = :rolId order by s.id", Server.class)
+                .setParameter("rolId", rolId)
+                .getResultList();
+    }
+
     public Optional<Server> findById(Integer id) {
         return Optional.ofNullable(em.find(Server.class, id));
     }
