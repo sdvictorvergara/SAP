@@ -51,3 +51,21 @@ CREATE TABLE IF NOT EXISTS service (
     id_server INT NOT NULL,
     CONSTRAINT fk_service_server FOREIGN KEY (id_server) REFERENCES server(id)
     );
+
+-- USUARIO DEFAULT_______________________________________________________________
+
+INSERT INTO rol (rol_name)
+SELECT 'admin'
+    WHERE NOT EXISTS (
+    SELECT 1 FROM rol WHERE rol_name = 'admin'
+);
+
+INSERT INTO user (name, email, password_hash, id_rol)
+SELECT
+    'admin',
+    'admin@local.test',
+    'admin',
+    (SELECT id FROM rol WHERE rol_name = 'admin' LIMIT 1)
+WHERE NOT EXISTS (
+    SELECT 1 FROM user WHERE name = 'admin'
+    );

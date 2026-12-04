@@ -154,5 +154,5 @@ MariaDB 10 o superior, JDK 21 y Maven, Node.js 20 o superior, Android Studio y G
 
 ## Manuales
 
-- [Manual de instalación (PDF)](docs/manuals/manual_instalacion.pdf)
+- [Manual de instalación (PDF)](docs/manuals/Instalation_manual.pdf)
 - [Manual de usuario (PDF)](docs/manuals/manual_usuario.pdf)
