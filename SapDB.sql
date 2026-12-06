@@ -53,19 +53,10 @@ CREATE TABLE IF NOT EXISTS service (
     );
 
 -- USUARIO DEFAULT_______________________________________________________________
-
 INSERT INTO rol (rol_name)
-SELECT 'admin'
-    WHERE NOT EXISTS (
-    SELECT 1 FROM rol WHERE rol_name = 'admin'
-);
+SELECT 'ADMIN' WHERE NOT EXISTS (SELECT 1 FROM rol WHERE rol_name = 'ADMIN');
 
 INSERT INTO user (name, email, password_hash, id_rol)
-SELECT
-    'admin',
-    'admin@local.test',
-    'admin',
-    (SELECT id FROM rol WHERE rol_name = 'admin' LIMIT 1)
-WHERE NOT EXISTS (
-    SELECT 1 FROM user WHERE name = 'admin'
-    );
+SELECT 'admin', 'admin@admin.com', 'pbkdf2$120000$mEqJ0mJtdLbkrEmHcsgdQQ==$VqrW+nRHkRZgnM4w6LgKt/lfDTTPiCAzTg/yJC/hWfc=', (SELECT id FROM rol WHERE rol_name = 'ADMIN' LIMIT 1)
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM user);
