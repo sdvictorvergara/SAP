@@ -1,6 +1,7 @@
 package com.sap.backend.controller;
 
 import com.sap.backend.dto.LoginRequest;
+import com.sap.backend.dto.RegisterRequest;
 import com.sap.backend.dto.UserResponse;
 import com.sap.backend.service.AuthService;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,11 @@ public class AuthController {
 
     public AuthController(AuthService authService) {
         this.authService = authService;
+    }
+
+    @PostMapping("/register")
+    public UserResponse register(@RequestBody RegisterRequest request) {
+        return authService.register(request);
     }
 
     @PostMapping("/login")

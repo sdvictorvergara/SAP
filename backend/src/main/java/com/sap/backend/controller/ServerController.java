@@ -125,7 +125,8 @@ public class ServerController {
     }
 
     private boolean isAdmin(User user) {
-        return user.getRol() != null && ADMIN_ROLE.equalsIgnoreCase(user.getRol().getRolName());
+        return user.getRol() != null && (ADMIN_ROLE.equalsIgnoreCase(user.getRol().getRolName())
+                || "usuario".equalsIgnoreCase(user.getRol().getRolName()));
     }
 
     private boolean canSee(Server server, User user) {
