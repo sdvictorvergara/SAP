@@ -4,6 +4,7 @@ import { API } from "./api.js";
 import Header from "./components/Header/Header.jsx";
 import SideMenu from "./components/SideMenu/SideMenu.jsx";
 import Login from "./pages/Login/Login.jsx";
+import Register from "./pages/Register/Register.jsx";
 import Home from "./pages/Home/Home.jsx";
 import Servers from "./pages/Servers/Servers.jsx";
 import ServerDetail from "./pages/ServerDetail/ServerDetail.jsx";
@@ -48,6 +49,7 @@ function App() {
     <div className="app-shell">
       <Routes>
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
         <Route element={<Layout servers={servers} services={services} />}>
           <Route index element={<Home {...shared} />} />
           <Route path="servers" element={<Servers {...shared} status={status} reload={load} />} />

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { API } from '../../api.js'
 import loginLogo from '../../assets/login-logo.png'
 import SocialFooter from '../../components/SocialFooter/SocialFooter.jsx'
@@ -51,7 +51,7 @@ export default function Login() {
         {error && <p className="login__error" role="alert">{error}</p>}
 
         <button type="submit" className="login__submit">Log in</button>
-        <a href="#" className="login__forgot" onClick={(e) => e.preventDefault()}>Forgot password?</a>
+        <Link to="/register" className="login__forgot">Register</Link>
       </form>
 
       <SocialFooter />
