@@ -17,6 +17,16 @@ public class RolRepository {
         return em.createQuery("select r from Rol r order by r.id", Rol.class).getResultList();
     }
 
+    public Optional<Rol> findByName(String name) {
+        return em.createQuery("select r from Rol r where lower(r.rolName) = lower(:n) order by r.id", Rol.class)
+                .setParameter("n", name).setMaxResults(1).getResultStream().findFirst();
+    }
+
+    public Rol save(Rol rol) {
+        em.persist(rol);
+        return rol;
+    }
+
     public Optional<Rol> findById(Integer id) {
         return Optional.ofNullable(em.find(Rol.class, id));
     }

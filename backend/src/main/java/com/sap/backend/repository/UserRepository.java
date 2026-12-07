@@ -29,6 +29,11 @@ public class UserRepository {
                 .findFirst();
     }
 
+    public User save(User user) {
+        entitymanager.persist(user);
+        return user;
+    }
+
     public Optional<User> findById(Integer id) {
         return Optional.ofNullable(entitymanager.find(User.class, id));
     }
