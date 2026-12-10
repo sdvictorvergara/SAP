@@ -65,9 +65,9 @@ Funcionalidades:
 | Rol - Servidor | N:M | Un rol accede a varios servidores y un servidor es accesible por varios roles. |
 | Servidor - Servicio | 1:N | Un servidor aloja varios servicios; cada servicio pertenece a un servidor. |
 
-### Diagrama UML
+### Diagrama Relacional
 
-![Diagrama UML](docs/diagrams/uml_sap.png)
+![Diagrama Relacional](docs/diagrams/r_sap.png)
 
 ### Descripción de campos
 
