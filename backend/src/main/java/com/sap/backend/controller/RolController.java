@@ -71,7 +71,6 @@ public class RolController {
         return RolResponse.from(rol);
     }
 
-    // El rol solo tiene un campo editable, así que PATCH se comporta igual que PUT
     @PatchMapping("/{id}")
     @Transactional
     public RolResponse patch(@PathVariable Integer id, @RequestBody RolRequest request) {
@@ -89,7 +88,6 @@ public class RolController {
         if (users.countByRolId(id) > 0) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "No se puede eliminar: hay usuarios con este rol");
         }
-        // Quita el rol de los servidores a los que daba acceso (rol_server)
         for (Server server : new ArrayList<>(rol.getServers())) {
             server.getRoles().remove(rol);
         }

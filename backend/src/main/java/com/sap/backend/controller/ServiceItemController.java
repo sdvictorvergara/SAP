@@ -53,7 +53,6 @@ public class ServiceItemController {
         return ServiceItemResponse.from(services.save(service));
     }
 
-    // serverId y status son opcionales: si faltan se conservan los actuales
     @PutMapping("/{id}")
     @Transactional
     public ServiceItemResponse update(@PathVariable Integer id, @RequestBody ServiceItemRequest request) {

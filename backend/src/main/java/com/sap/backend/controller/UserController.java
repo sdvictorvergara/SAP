@@ -54,7 +54,6 @@ public class UserController {
         return UserResponse.from(find(id));
     }
 
-    // Si no se indica rolId se asigna el rol por defecto "usuario" (igual que en /api/auth/register)
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     @Transactional
@@ -75,7 +74,6 @@ public class UserController {
         return UserResponse.from(users.save(user));
     }
 
-    // password y rolId son opcionales: si faltan se conservan los actuales
     @PutMapping("/{id}")
     @Transactional
     public UserResponse update(@PathVariable Integer id, @RequestBody UserRequest request) {
@@ -96,7 +94,6 @@ public class UserController {
         return UserResponse.from(user);
     }
 
-    // Actualización parcial: solo se modifican los campos que se envían (name, email, password, rolId)
     @PatchMapping("/{id}")
     @Transactional
     public UserResponse patch(@PathVariable Integer id, @RequestBody UserRequest request) {
@@ -164,7 +161,6 @@ public class UserController {
         }
     }
 
-    // selfId = usuario que se está editando (se ignora a sí mismo); null al crear
     private void checkUnique(String name, String email, Integer selfId) {
         boolean emailTaken = users.findByEmail(email).filter(u -> !Objects.equals(u.getId(), selfId)).isPresent();
         boolean nameTaken = users.findByName(name).filter(u -> !Objects.equals(u.getId(), selfId)).isPresent();
