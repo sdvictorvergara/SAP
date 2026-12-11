@@ -30,4 +30,8 @@ public class RolRepository {
     public Optional<Rol> findById(Integer id) {
         return Optional.ofNullable(em.find(Rol.class, id));
     }
+
+    public void delete(Rol rol) {
+        em.remove(rol);
+    }
 }

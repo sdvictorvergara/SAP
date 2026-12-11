@@ -41,4 +41,14 @@ public class UserRepository {
     public List<User> findAll() {
         return entitymanager.createQuery("select u from User u order by u.id", User.class).getResultList();
     }
+
+    public void delete(User user) {
+        entitymanager.remove(user);
+    }
+
+    public long countByRolId(Integer rolId) {
+        return entitymanager.createQuery("select count(u) from User u where u.rol.id = :rolId", Long.class)
+                .setParameter("rolId", rolId)
+                .getSingleResult();
+    }
 }

@@ -4,6 +4,7 @@ import com.sap.backend.model.ServiceItem;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -30,5 +31,17 @@ public class ServiceItemRepository {
         em.createQuery("delete from ServiceItem s where s.server.id = :serverId")
                 .setParameter("serverId", serverId)
                 .executeUpdate();
+    }
+
+    public Optional<ServiceItem> findById(Integer id) {
+        return Optional.ofNullable(em.find(ServiceItem.class, id));
+    }
+
+    public ServiceItem save(ServiceItem service) {
+        if (service.getId() == null) {
+            em.persist(service);
+            return service;
+        }
+        return em.merge(service);
     }
 }
